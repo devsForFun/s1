@@ -1,0 +1,14 @@
+# Cloudflare static-asset redirects (Workers static assets). Other hosts ignore
+# this file. https://developers.cloudflare.com/workers/static-assets/redirects/
+# The first matching rule wins.
+
+# Before April 2025 the program lived under /s1 (/s1, /s1/about,
+# /s1/hall-of-fame/<username>, ...). Those links still exist in old posts.
+/s1 / 301
+/s1/* /:splat 301
+
+# Trailing-slash URLs redirect permanently (308) to the clean URL, as the
+# Next.js site did for every path. Workers' own trailing-slash redirect would
+# answer 307. Site URLs have at most two segments (/hall-of-fame/<username>).
+/:a/ /:a 308
+/:a/:b/ /:a/:b 308

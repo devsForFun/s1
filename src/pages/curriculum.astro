@@ -1,0 +1,42 @@
+---
+import type { ImageMetadata } from 'astro'
+
+import Day from '@/components/Day.astro'
+import algos from '@/assets/stickers/algos.png'
+import fat from '@/assets/stickers/fat.png'
+import git from '@/assets/stickers/git.png'
+import html from '@/assets/stickers/html.png'
+import intro from '@/assets/stickers/intro.png'
+import js from '@/assets/stickers/js.png'
+import js2 from '@/assets/stickers/js2.png'
+import short from '@/assets/stickers/short.png'
+import web from '@/assets/stickers/web.png'
+import curriculum from '@/data/curriculum.json'
+import S1Layout from '@/layouts/S1Layout.astro'
+import { defaultDescription, pageTitle } from '@/lib/seo'
+
+/* /curriculum: the plan, one row per class day (the Next app's app/curriculum/page.tsx). */
+
+// One sticker per class, in plan order.
+const stickers: ImageMetadata[] = [intro, html, algos, js2, git, js, short, fat, web]
+---
+
+<S1Layout seo={{ title: pageTitle('curriculum'), description: defaultDescription, path: '/curriculum' }}>
+  <section class="flex justify-center border-b border-dashed">
+    <div class="flex flex-col gap-4 p-4">
+      <h2 class="m-4 text-center text-5xl font-extrabold">here&apos;s the plan</h2>
+      <div class="max-w-[40rem] border-t border-dashed">
+        {
+          curriculum.data.map((item, index) => (
+            <Day dayNum={item.dayNum} title={item.title} content={item.content} sticker={stickers[index]!} index={index} />
+          ))
+        }
+      </div>
+      <div class="flex items-baseline justify-center">
+        <p class="m-1 text-center">
+          <span class="text-sm text-muted-foreground">baymax fan art by </span> sadiya
+        </p>
+      </div>
+    </div>
+  </section>
+</S1Layout>

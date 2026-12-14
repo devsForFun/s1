@@ -1,0 +1,23 @@
+---
+import DottedSeparator from '@/components/DottedSeparator.astro'
+import FinisherCard from '@/components/FinisherCard.astro'
+import { finishers } from '@/data/finishers'
+import S1Layout from '@/layouts/S1Layout.astro'
+import { defaultDescription, pageTitle } from '@/lib/seo'
+
+/* /hall-of-fame: everyone who finished s1 (the Next app's app/hall-of-fame/page.tsx). */
+---
+
+<S1Layout seo={{ title: pageTitle('hall of fame'), description: defaultDescription, path: '/hall-of-fame' }}>
+  <div class="my-8 text-center">
+    <h2 class="text-5xl font-extrabold">hall of fame</h2>
+  </div>
+
+  <div
+    class="mx-auto mb-8 grid grid-cols-1 justify-center justify-items-center gap-8 md:max-w-[640px] md:grid-cols-2 md:gap-10"
+  >
+    {finishers.map((finisher) => <FinisherCard finisher={finisher} />)}
+  </div>
+
+  <DottedSeparator />
+</S1Layout>

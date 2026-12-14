@@ -1,0 +1,45 @@
+---
+import '@/styles/globals.css'
+import { Font } from 'astro:assets'
+
+import { absoluteUrl, siteName, type Seo } from '@/lib/seo'
+
+/*
+ * Root layout, the port of Next's app/layout.tsx. The site is always dark
+ * (`class="dark"`, as the Next app forced it through next-themes). Manrope is
+ * self-hosted with a metric-matched fallback and its latin file preloaded, as
+ * next/font did (astro.config.ts).
+ */
+
+interface Props {
+  seo: Seo
+}
+
+const { seo } = Astro.props
+const url = seo.path ? absoluteUrl(seo.path) : undefined
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--font-manrope" preload={[{ subset: 'latin' }]} />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <meta name="robots" content={seo.robots ?? 'index, follow'} />
+    {url && <link rel="canonical" href={url} />}
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    {url && <meta property="og:url" content={url} />}
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16" />
+  </head>
+  <body class="font-sans">
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets'
+
+import Icon from '@/components/Icon.astro'
+import { houses } from '@/data/houses'
+import type { Finisher } from '@/data/finishers'
+
+/* A finisher's profile on /hall-of-fame/<username> (the Next app's profile-card.tsx). */
+
+interface Props {
+  finisher: Finisher
+}
+
+const { finisher } = Astro.props
+const house = houses[finisher.vibe]
+
+const projects = [
+  { label: 'green screen image editor', site: finisher.pd2site, repo: finisher.pd2repo },
+  { label: 'to-do app with local storage task retrieval', site: finisher.pd1site, repo: finisher.pd1repo },
+  { label: 'html day 4 notion notes page replica', site: finisher.rdcsite, repo: finisher.rdcrepo },
+  { label: 'grey filter for images', site: finisher.d14site, repo: finisher.d14repo },
+  { label: 'clock app with extra features', site: finisher.d12site1, repo: finisher.d12repo1 },
+  { label: 'counter app', site: finisher.d12site2, repo: finisher.d12repo2 },
+]
+
+const linkClass = `pl-2 ${house.text} underline hover:text-white hover:underline`
+---
+
+<section class="m-4 flex flex-col items-center justify-center gap-2 py-6">
+  <section class="flex flex-col items-center justify-center sm:flex-row">
+    <Image
+      src={house.image}
+      alt=""
+      class="mr-8 rounded-full"
+      width={200}
+      height={200}
+      densities={[1, 2]}
+      loading="eager"
+    />
+    <article class="my-1 flex flex-col items-center sm:items-start">
+      <span class="my-1 text-center text-3xl font-bold text-white lowercase">{finisher.name}</span>
+      <span class="my-1">
+        club: <a class="hover:underline" href="">{finisher.club}</a>
+      </span>
+      <span class="my-1">
+        house: <span class={house.text}>{finisher.vibe}</span>
+      </span>
+      <span class="my-1 flex items-center gap-3">
+        {
+          finisher.github && (
+            <a href={finisher.github}>
+              <Icon name="github" class="h-7 w-7" label={`${finisher.name} on GitHub`} />
+            </a>
+          )
+        }
+        {
+          finisher.linkedin && (
+            <a href={finisher.linkedin}>
+              <Icon name="linkedin" class="h-7 w-7" label={`${finisher.name} on LinkedIn`} />
+            </a>
+          )
+        }
+      </span>
+    </article>
+  </section>
+  <section class="m-4 flex flex-col sm:items-end">
+    <article class="flex flex-col items-center justify-center py-2 text-center">
+      <p class="text-muted-foreground">
+        here&apos;s <span class={house.text}>{finisher.name}&apos;s</span> work in devsForFun s1
+      </p>
+    </article>
+    {
+      projects.map((project) => (
+        <article class="flex">
+          {/* One line, no spaces between the links: the gap is their pl-2, as in the original. */}
+          <span class="py-1 text-muted-foreground">
+            {project.label}:<a href={project.site}><span class={linkClass}>live site</span></a><a href={project.repo}><span class={linkClass}>repo</span></a>
+          </span>
+        </article>
+      ))
+    }
+  </section>
+  <article class="text-center text-white">
+    only <span class={house.text}>0.025%</span> finished this program and{' '}
+    <span class={house.text}>{finisher.name}</span> is one of them!
+  </article>
+</section>

@@ -1,0 +1,17 @@
+---
+import DottedSeparator from '@/components/DottedSeparator.astro'
+import S1Layout from '@/layouts/S1Layout.astro'
+import { defaultDescription, pageTitle } from '@/lib/seo'
+import { button } from '@/lib/ui'
+
+/* Served with a 404 status for every unknown path (wrangler.jsonc, not_found_handling). */
+---
+
+<S1Layout seo={{ title: pageTitle('not found'), description: defaultDescription, robots: 'noindex, follow' }}>
+  <div class="flex min-h-[60vh] flex-col items-center justify-center gap-4 p-8 text-center">
+    <h2 class="text-5xl font-extrabold">404</h2>
+    <p class="text-muted-foreground">this page could not be found.</p>
+    <a href="/" class={button({ variant: 'outline' }, 'rounded-full')}>back to s1</a>
+  </div>
+  <DottedSeparator />
+</S1Layout>

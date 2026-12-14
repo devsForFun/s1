@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+
+/* One row of the plan on /curriculum: a tilted sticker and the day's topics, alternating sides. */
+
+interface Props {
+  dayNum: number
+  title: string
+  content: string[]
+  sticker: ImageMetadata
+  index: number
+}
+
+const { dayNum, title, content, sticker, index } = Astro.props
+const isEven = index % 2 === 0
+---
+
+<div
+  class:list={[
+    'flex flex-row items-center justify-between border-r border-b border-l border-dashed p-4',
+    !isEven && 'flex-row-reverse',
+  ]}
+>
+  <Image
+    src={sticker}
+    alt={`Sticker for day ${dayNum}`}
+    width={256}
+    widths={[160, 256, 320, 512]}
+    sizes="(min-width: 768px) 256px, 160px"
+    class:list={['w-[10rem] md:w-64', isEven ? '-rotate-[10deg]' : 'rotate-[10deg]']}
+  />
+  <div class={isEven ? 'text-right' : 'text-left'}>
+    <div class="mt-2 mb-4 text-3xl font-extrabold">day {dayNum}</div>
+    <p class="font-bold text-muted-foreground">{title}</p>
+    {
+      content.map((line) => (
+        <span>
+          <span class="text-xs text-muted-foreground">{line}</span>
+          <br />
+        </span>
+      ))
+    }
+  </div>
+</div>

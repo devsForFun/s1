@@ -1,0 +1,162 @@
+---
+import { getImage, Image } from 'astro:assets'
+
+import DottedSeparator from '@/components/DottedSeparator.astro'
+import howDoesItWork from '@/assets/howdoesitwork2.png'
+import whatHappensNext from '@/assets/whathappensnext.png'
+import youCanDoThis from '@/assets/youcandothis2.png'
+import { houseOrder, houses } from '@/data/houses'
+import S1Layout from '@/layouts/S1Layout.astro'
+import { defaultDescription, pageTitle } from '@/lib/seo'
+import { button, pill } from '@/lib/ui'
+
+/* The s1 landing page (the Next app's app/page.tsx). */
+
+const heroButton = 'text-lg xs:text-2xl font-extrabold rounded-full sm:text-3xl sm:px-6 sm:py-6'
+// The live site's "i'm in" had `xs:test-2xl` (a typo), so it stays text-lg
+// below sm. Kept: the hero heading wraps around this row's width on phones.
+const imInButton = 'text-lg font-extrabold rounded-full sm:text-3xl sm:px-6 sm:py-6'
+
+// The side pictures: full width on phones, a fixed column from sm up.
+const sidePicture = {
+  widths: [384, 640, 768],
+  sizes: '(min-width: 768px) 500px, (min-width: 640px) 256px, 100vw',
+}
+
+// The "what happened" banner background, as one optimised WebP.
+const banner = await getImage({ src: whatHappensNext, width: 1440, format: 'webp' })
+---
+
+<S1Layout seo={{ title: pageTitle(), description: defaultDescription, path: '/' }}>
+  <!-- hero section -->
+  <div class="flex flex-wrap-reverse items-center justify-center p-8 sm:h-[90vh] lg:justify-evenly">
+    <div class="mt-8 w-min">
+      <h2 class="text-4xl font-extrabold xs:text-6xl xl:text-7xl">
+        try to learn how to code for 3 weeks. <br /> you in?
+      </h2>
+      <div class="mt-8 flex gap-4">
+        <span class={pill.green}>free</span>
+        <span class={pill.red}>s1 is over</span>
+      </div>
+      <div class="my-6 flex gap-4 xs:gap-8">
+        <button class={button({}, imInButton)} disabled>i&apos;m in</button>
+        <a href="/hall-of-fame" class={button({ variant: 'outline' }, heroButton)}>s1 hall of fame</a>
+      </div>
+    </div>
+    <div class="flex h-max grid-cols-2 lg:grid">
+      {
+        houseOrder.map((house) => (
+          <Image
+            src={houses[house].image}
+            width={500}
+            height={500}
+            widths={[128, 288, 576]}
+            sizes="(min-width: 1280px) 288px, (min-width: 1024px) 208px, (min-width: 640px) 144px, (min-width: 375px) 80px, 64px"
+            alt=""
+            loading="eager"
+            class="w-16 xs:w-20 sm:w-36 lg:w-52 xl:w-72"
+          />
+        ))
+      }
+    </div>
+  </div>
+
+  <DottedSeparator />
+  <!-- how-does-it-work section -->
+  <div class="flex flex-wrap items-center justify-between sm:flex-nowrap">
+    <Image
+      alt=""
+      src={howDoesItWork}
+      width={700}
+      {...sidePicture}
+      class="h-52 w-full basis-full object-cover object-bottom sm:h-96 sm:w-64 sm:basis-0 sm:border-r sm:border-dashed md:h-[600px] md:w-[500px] lg:h-screen"
+    />
+    <div class="w-full">
+      <div class="mx-auto max-w-[500px] p-8 lg:max-w-[640px]">
+        <h2 class="text-4xl font-extrabold lg:text-6xl">how does it work?</h2>
+        <div class="mt-4 flex gap-4">
+          <span class={pill.green}>beginner</span>
+          <span class={pill.yellow}>14 hours/week</span>
+          <span class={pill.red}>level:hard</span>
+        </div>
+        <div class="mt-4 text-muted-foreground lg:text-xl">
+          <p>7 classes, each followed by a day for practice. you&apos;ll build a cool little project at the end.</p>
+          <p class="mt-2 mb-4">
+            week 1: intro to programming <br />
+            week 2: use what you&apos;ve learned <br />
+            week 3: do it yourself
+          </p>
+        </div>
+        <a href="/curriculum" class={button({ variant: 'outline' }, 'rounded-full text-lg font-bold')}>open full plan</a>
+      </div>
+    </div>
+  </div>
+
+  <DottedSeparator />
+  <!-- you-can-do-it section -->
+  <div class="flex flex-wrap items-center justify-between sm:flex-nowrap">
+    <div class="w-full">
+      <div class="mx-auto max-w-[500px] p-8 lg:max-w-[640px]">
+        <h2 class="text-4xl font-extrabold lg:text-6xl">you can do this!</h2>
+        <div class="mt-4 text-muted-foreground lg:text-xl">
+          <p class="pb-2 text-muted-foreground">
+            you might want a high-paying tech job or maybe work at your own schedule.
+          </p>
+          <p class="pb-2 text-muted-foreground">
+            all it takes is to make a solid start in coding. you may have tried it before and felt like this was too
+            hard, or it wasn&apos;t for you, etc.
+          </p>
+          <p class="pb-2 text-muted-foreground">
+            how about giving it one last shot? not saying it&apos;s easy but, if you make it, nothing can stop you
+            after this!
+          </p>
+          <p class="pb-2 text-muted-foreground">let this be your best shot ever! you got this!</p>
+        </div>
+      </div>
+    </div>
+    <Image
+      alt=""
+      src={youCanDoThis}
+      width={700}
+      {...sidePicture}
+      class="h-52 w-full basis-full object-cover object-bottom sm:h-96 sm:w-64 sm:basis-0 sm:border-l sm:border-dashed md:h-[600px] md:w-[500px] lg:h-screen"
+    />
+  </div>
+
+  <DottedSeparator />
+  <!-- disclaimer -->
+  <div class="mx-auto my-10 max-w-[520px] border border-dashed p-8 text-center md:max-w-[768px] md:text-2xl">
+    <h2
+      class="mx-auto mb-4 w-fit rounded-full border border-dashed border-red-500 px-6 py-2 text-3xl font-extrabold text-red-500 md:text-4xl"
+    >
+      disclaimer
+    </h2>
+    <p class="text-muted-foreground">
+      this program will not make you a professional developer or a freelancer! this will only teach how to start,
+      understand, write, and use some real developer tools for coding so that you can continue your coding journey
+      without feeling intimidated.
+    </p>
+  </div>
+
+  <!-- cant-follow-live -->
+  <div class="mx-auto my-10 max-w-[520px] border border-dashed p-8 text-center md:max-w-[768px] md:text-2xl">
+    <h2 class="mx-auto mb-6 text-3xl font-extrabold md:text-5xl">can&apos;t follow live? <br /> no problem!</h2>
+    <p class="text-muted-foreground">
+      you can register until 3 days from the start date and still submit your updates, get your doubts answered over
+      email, and submit the final project
+    </p>
+  </div>
+
+  <DottedSeparator />
+  <!-- what-happened -->
+  <div class="bg-cover bg-bottom bg-no-repeat text-center" style={`background-image: url('${banner.src}')`}>
+    <div class="py-20 backdrop-brightness-25">
+      <h2 class="text-4xl font-extrabold md:text-6xl">what happened to devsForFun?</h2>
+      <p class="mt-6 text-foreground md:text-2xl">
+        <a href="https://devsforfun.com" class="font-bold">devsForFun</a> is now a company!
+      </p>
+    </div>
+  </div>
+
+  <DottedSeparator />
+</S1Layout>

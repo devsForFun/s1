@@ -1,0 +1,36 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import DottedSeparator from '@/components/DottedSeparator.astro'
+import ProfileCard from '@/components/ProfileCard.astro'
+import { finishers, type Finisher } from '@/data/finishers'
+import S1Layout from '@/layouts/S1Layout.astro'
+import { pageTitle } from '@/lib/seo'
+
+/*
+ * /hall-of-fame/<username>: one finisher's profile and s1 projects (the Next
+ * app's app/hall-of-fame/[username]/page.tsx). One page per finisher; any
+ * other username gets the 404 page.
+ */
+
+export const getStaticPaths = (() =>
+  finishers.map((finisher) => ({ params: { username: finisher.username }, props: { finisher } }))) satisfies GetStaticPaths
+
+interface Props {
+  finisher: Finisher
+}
+
+const { finisher } = Astro.props
+const description = `${finisher.name} finished devsForFun s1, the three-week learn-to-code program, and built six projects along the way.`
+---
+
+<S1Layout
+  seo={{
+    title: pageTitle(`${finisher.name.toLowerCase()} - hall of fame`),
+    description,
+    path: `/hall-of-fame/${finisher.username}`,
+  }}
+>
+  <ProfileCard finisher={finisher} />
+  <DottedSeparator />
+</S1Layout>
