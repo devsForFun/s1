@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets'
+
+import Icon from '@/components/Icon.astro'
+import { houses } from '@/data/houses'
+import type { Lead } from '@/data/leads'
+import { button } from '@/lib/ui'
+
+/* A lead on /about: house picture, name, LinkedIn and website (the Next app's about-component.tsx). */
+
+interface Props {
+  lead: Lead
+}
+
+const { lead } = Astro.props
+const outlineSm = button({ variant: 'outline', size: 'sm' }, 'rounded-full')
+---
+
+<div class="flex flex-col items-center gap-2">
+  <Image src={houses[lead.vibe].image} alt={lead.name} class="rounded-2xl" width={150} height={150} densities={[1, 2]} />
+  <h3 class="max-w-[150px] truncate font-bold">{lead.name}</h3>
+  <a href={lead.linkedin} target="_blank" class={outlineSm}>LinkedIn profile</a>
+  <a href={lead.website} target="_blank" class={button({ variant: 'outline', size: 'sm' }, 'rounded-full gap-2')}>
+    <Icon name="globe" class="h-4 w-4" />
+    Website
+  </a>
+</div>

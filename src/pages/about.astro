@@ -1,0 +1,56 @@
+---
+import Icon from '@/components/Icon.astro'
+import LeadCard from '@/components/LeadCard.astro'
+import { leads } from '@/data/leads'
+import S1Layout from '@/layouts/S1Layout.astro'
+import { defaultDescription, pageTitle } from '@/lib/seo'
+import { button } from '@/lib/ui'
+
+/*
+ * /about (the Next app's app/about/page.tsx). The leads row renders once
+ * src/data/leads.ts has entries; see the note there.
+ */
+
+const iconButton = button({ variant: 'outline' }, 'rounded-full')
+---
+
+<S1Layout seo={{ title: pageTitle('about'), description: defaultDescription, path: '/about' }}>
+  <div class="min-h-[70vh] border-b border-dashed pb-8">
+    <div class="mx-auto mt-4 flex w-1/2 flex-col items-center justify-center p-2 font-bold max-lg:w-3/6 max-sm:w-3/4">
+      <h2 class="text-5xl font-extrabold">about us</h2>
+      <div class="my-4 text-center text-lg font-normal max-lg:text-lg max-sm:text-sm">
+        <p class="mb-4 text-muted-foreground">
+          devsForFun is a program created by four incredible clans of computer wizards (or developer student groups, as
+          they used to call themselves).
+        </p>
+        <p class="text-muted-foreground">
+          this incredibly tough, yet rewarding path has been designed to set you on a path to become a computer warrior
+          (developer) of the future.
+        </p>
+        <a href="/" class={button({ variant: 'outline' }, 'rounded-full mt-4')}>visit s1</a>
+        <div class="mt-3">
+          <p class="text-muted-foreground">
+            follow <span class="text-foreground">devsForFun</span> on our socials for future updates:
+          </p>
+          <div class="mt-4 space-x-4">
+            <a href="https://x.com/devsForFun" class={iconButton}>
+              <Icon name="x" label="devsForFun on X" />
+            </a>
+            <a href="https://www.linkedin.com/company/devsforfun/" class={iconButton}>
+              <Icon name="linkedin" label="devsForFun on LinkedIn" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {
+      leads.length > 0 && (
+        <div class="flex w-full flex-wrap justify-center gap-4">
+          {leads.map((lead) => (
+            <LeadCard lead={lead} />
+          ))}
+        </div>
+      )
+    }
+  </div>
+</S1Layout>

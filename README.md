@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# s1.devsforfun.com
 
-## Getting Started
+devsForFun season 1: the free three-week learn-to-code program run by gdscrec,
+gdsc.ui, gdsc.kjc and gdsc_hull, its plan, and the hall of fame of everyone
+who finished it. s1 is over; the site is its record.
 
-First, run the development server:
+Static Astro 7 on an assets-only Cloudflare Worker, the same stack as
+devsforfun.com and the charan.dev sites.
+
+## First run
+
+Node 22.23.4 or newer (`.nvmrc`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:4321
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command              | What it does                                                                 |
+| -------------------- | ---------------------------------------------------------------------------- |
+| `npm run dev`        | Dev server                                                                   |
+| `npm run build`      | Production build to `dist/` (every page is static HTML)                      |
+| `npm run check`      | `astro check`: types in `.astro` and `.ts` files                             |
+| `npm run cf:preview` | Build, then serve `dist/` through Cloudflare's asset router (`wrangler dev`) |
+| `npm run cf:deploy`  | Build and deploy by hand (Workers Builds normally does this)                 |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pages
 
-## Learn More
+```
+src/pages/index.astro                     /               the program
+src/pages/curriculum.astro                /curriculum     the plan, day by day (src/data/curriculum.json)
+src/pages/hall-of-fame.astro              /hall-of-fame   everyone who finished
+src/pages/hall-of-fame/[username].astro   /hall-of-fame/<username>, one page per finisher
+src/pages/about.astro                     /about
+src/pages/404.astro                       every unknown path, with a 404 status
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Data
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Finishers**: `src/data/finishers.ts`. Adding a row adds its card, its
+  profile page and its sitemap entry.
+- **Leads** (the people shown on /about): `src/data/leads.ts`. Currently empty,
+  so /about leaves that row out. See the note in the file.
+- **Houses**: `src/data/houses.ts`, the four vibes (scarletnova, moonwind,
+  goldlight, emraldspark): picture and colour classes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The Next.js version read finishers and leads at runtime from Supabase tables
+(`s1-finishers`, `s1-leads-info`). That Supabase project no longer exists, so
+the data now lives in the repo and every page is built from it. Nothing runs
+on a server.
 
-## Deploy on Vercel
+`old/` is the first (2023, Vite) version of the site, kept for reference. The
+finisher rows came from its `src/hallOfFame/s1/data.json`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Cloudflare Workers with static assets. `wrangler.jsonc` is the Worker's whole
+configuration:
+
+- Worker `s1-devsforfun-com`, built by Workers Builds from `main`:
+  `npm run build`, then `npx wrangler deploy`, which uploads `dist/`. Every push
+  to `main` deploys.
+- `s1.devsforfun.com` is the Worker's custom domain (Cloudflare creates its DNS
+  record and certificate; the devsforfun.com zone is on the same account).
+- URLs keep Next's shape: `/about` serves `about.html`; trailing-slash URLs 308
+  to the clean URL, and the pre-2025 `/s1/...` URLs 301 to their current
+  address (`public/_redirects`); unknown paths get `404.html` with a 404.
+- `/_astro/*` is fingerprinted and cached for a year (`public/_headers`).
+
+## Design
+
+Tailwind v4. The shadcn/ui tokens, house colours and the 375px `xs`
+breakpoint are in `src/styles/globals.css`. The shadcn Button, Badge and Card
+the Next app used are class helpers in `src/lib/ui.ts`, merged at build time
+with tailwind-merge. Icons are inline SVG (`src/components/Icon.astro`).
+Images live in `src/assets/` and are resized to WebP at build time.

@@ -1,0 +1,29 @@
+{
+  // Cloudflare Workers with static assets: an assets-only Worker (no `main`
+  // script), so every request is a free, unmetered static request served from
+  // Cloudflare's edge, the same setup as devsforfun.com and charan.dev.
+  //
+  // Workers Builds (the Git integration) runs `npm run build`, then
+  // `npx wrangler deploy`, which uploads ./dist. Node comes from .nvmrc.
+  // `npm run cf:preview` runs the build through the same asset router
+  // locally; `npm run cf:deploy` deploys by hand.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "s1-devsforfun-com",
+  "compatibility_date": "2026-12-14",
+
+  // Cloudflare creates the DNS record and certificate for the host on deploy.
+  // The devsforfun.com zone is on this Cloudflare account. Deploy fails while
+  // another record for s1.devsforfun.com exists (there is none today).
+  "routes": [{ "pattern": "s1.devsforfun.com", "custom_domain": true }],
+
+  "assets": {
+    "directory": "./dist",
+    // Same URL shape as the Next.js site: /about serves about.html. Every
+    // trailing-slash URL 308s to the clean URL through public/_redirects, as
+    // Next did (Workers' own redirect is a 307); .html URLs redirect too.
+    "html_handling": "drop-trailing-slash",
+    // Unknown paths, and hall-of-fame usernames that don't exist, get
+    // dist/404.html with a 404 status.
+    "not_found_handling": "404-page"
+  }
+}

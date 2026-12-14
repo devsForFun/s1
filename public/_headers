@@ -1,0 +1,14 @@
+# Cloudflare static-asset response headers (Workers static assets).
+# Other hosts ignore this file.
+# https://developers.cloudflare.com/workers/static-assets/headers/
+
+# Astro fingerprints everything under /_astro/ (CSS, optimised images,
+# self-hosted fonts) with a content hash, so it can be cached forever — what
+# Vercel did for /_next/static.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Keep workers.dev copies (the Worker's own address and preview URLs) out of
+# search results. The canonical tags already point at s1.devsforfun.com.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

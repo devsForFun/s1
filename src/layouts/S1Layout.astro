@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { button } from '@/lib/ui'
+import type { Seo } from '@/lib/seo'
+
+/*
+ * The s1 page chrome: sticky dashed header and the credits footer (the Next
+ * app's app/s1-base-layout.tsx). The header's "about" is an <a> styled as the
+ * outline button; the original nested a link inside a <button>.
+ */
+
+interface Props {
+  seo: Seo
+}
+
+const { seo } = Astro.props
+---
+
+<BaseLayout seo={seo}>
+  <header
+    class="sticky top-0 z-[99] flex w-full items-center justify-between border-b border-dashed bg-background/50 px-4 py-4 backdrop-blur"
+  >
+    <a href="/">
+      <h1 class="text-3xl font-semibold">devsForFun(s1)</h1>
+    </a>
+    <a href="/about" class={button({ variant: 'outline' }, 'rounded-full')}>about</a>
+  </header>
+
+  <slot />
+
+  <footer class="pt-6 pb-4 text-center text-xs">
+    <a href="/" class={button({ variant: 'link' }, 'text-xl')}>s1</a>
+    <p class="pb-2 text-muted-foreground">
+      by
+      <span class="text-foreground"> gdscrec, </span>
+      <span class="text-foreground">gdsc.ui, </span>
+      <span class="text-foreground">gdsc.kjc, </span>
+      <span class="text-foreground">gdsc_hull</span>
+    </p>
+    <p class="pb-2 text-muted-foreground">
+      design inspired by{' '}
+      <a class="text-foreground" href="https://buildspace.so/">buildspace</a>
+    </p>
+    <p class="pb-4 text-muted-foreground">
+      this program is not endorsed by Google, the GDSC program, or buiildspace in any way.
+    </p>
+  </footer>
+</BaseLayout>
